@@ -1,0 +1,17 @@
+PASS test_nonidentification
+PASS test_sharp_envelope
+PASS test_boundary_cases
+PASS test_dual_certificates
+PASS test_conditional_refinement
+PASS test_unbounded_heating
+PASS test_harmonic_transfer
+PASS test_positive_spectrum_network
+All analytical fixtures passed.
+spring 1.0 mean hidden energy 0.4977316116303908 exact 0.5 relative statistical weight 1.0
+spring 4.0 mean hidden energy 0.5030768184234 exact 0.5 relative statistical weight 0.5
+energy P(A) 0.5
+two cumulants P(A) 0.5
+full histogram P(A) 0.5185185185185185
+event bounds [0.48148148 0.51851852] risk and acceptance at 0.01 (np.float64(0.0185185185185186), np.False_)
+parent and child [0.44961748 0.48470187] [0.46050879 0.47352812] relative reduction 0.628913894771314
+Exercise: swap the two rows and repeat. Which predictions move?

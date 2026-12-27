@@ -1,0 +1,9 @@
+PASS test_nonidentification
+PASS test_sharp_envelope
+PASS test_boundary_cases
+PASS test_dual_certificates
+PASS test_conditional_refinement
+PASS test_unbounded_heating
+PASS test_harmonic_transfer
+PASS test_positive_spectrum_network
+All analytical fixtures passed.

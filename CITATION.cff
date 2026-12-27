@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: If this software supports your research, please cite the exact version you
+  used.
+type: software
+title: CoarseThermalLab
+authors:
+- family-names: Chai
+  given-names: Zhaojie
+abstract: Coarse-grained equilibrium, temperature reweighting, uncertainty bounds
+  and neural conditional energy models on CPU.
+repository-code: https://github.com/ZhaojieC/CoarseThermalLab
+keywords:
+- coarse-graining
+- statistical-mechanics
+- uncertainty-quantification
+- machine-learning
+- molecular-simulation
+license: MIT
