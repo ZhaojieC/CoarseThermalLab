@@ -2,7 +2,20 @@
 
 Can you predict a new equilibrium from the mean energy alone? Start with a spring, try a counterexample and then inspect a chain with hidden energy fluctuations.
 
-Software author: Zhaojie Chai. The intended repository is [CoarseThermalLab](https://github.com/ZhaojieC/CoarseThermalLab). The MIT license covers original project code only. Third-party software and non-code materials are outside that grant. All supplied examples are synthetic.
+Software author: Zhaojie Chai. The project repository is [CoarseThermalLab](https://github.com/ZhaojieC/CoarseThermalLab). The MIT license covers original project code only. Third-party software and non-code materials are outside that grant. All supplied examples are synthetic.
+
+## Quick paths
+
+Run all commands from the repository root, the folder containing this README. See the [minimal setup and matched comparison](addendum/README.md) for the four-row CSV, expected answers and a guide to the tables.
+
+- **No dependencies** — Run `python -I -S addendum/boundary.py` to explore why a finite sample can hide infinite weight variance.
+- **NumPy only** — Run `python classroom.py` for the spring and moment exercises.
+- **NumPy and SciPy** — In a disposable copy, reproduce just the matched analysis with the two commands below. These read the supplied baseline tables and replace the two tables in `addendum/`. No previous neural fit is run.
+
+~~~sh
+python -m unittest -v addendum.test_local
+python -m addendum.local_pilot
+~~~
 
 ## First 5–10 minutes
 
@@ -81,7 +94,7 @@ For two raw moments use **lesson.bounded_energy_bounds(a,b,mean_e,second_e,delta
 
 ## Reproduction
 
-Use a disposable copy to preserve the supplied tables. The final command regenerates all synthetic research results and figures, including the additional channel and trimer tests. It overwrites matching outputs. No GPU is used.
+Use a disposable copy to preserve the supplied tables. The final command regenerates the baseline results and figures, including the channel and trimer tests. The matched comparison has its own commands above and uses the supplied baseline tables. It overwrites matching outputs. No GPU is used.
 
 ~~~sh
 python -m pip install -r requirements.txt
