@@ -4,6 +4,20 @@ Can you predict a new equilibrium from the mean energy alone? Start with a sprin
 
 Software author: Zhaojie Chai. The project repository is [CoarseThermalLab](https://github.com/ZhaojieC/CoarseThermalLab). The MIT license covers original project code only. Third-party software and non-code materials are outside that grant. All supplied examples are synthetic.
 
+## Can one prediction cover both models?
+
+The [standalone CPU demo](demo/README.md) needs only Python and NumPy. From the repository root, run
+
+~~~sh
+python demo/demo.py
+python demo/demo.py --ratio 3 --out triple.csv
+python demo/test_demo.py
+~~~
+
+The first command writes `comparison.csv` in your working directory. The second sets the inverse temperature to three times its reference value. The two models agree on the reference observations but predict 0.608 and 0.392. No single probability is within 0.05 of both. Try `--ratio 2` or replace the conditional laws in a copy of [laws.csv](demo/laws.csv).
+
+This four-level example uses exact population moments and known energy bounds. It extends the moment exercise in `classroom.py`. The independent [demo folder](demo/) was added after the baseline and matched-analysis snapshot `3af5a81`. It runs without fitting a model or regenerating the chain results.
+
 ## Quick paths
 
 Run all commands from the repository root, the folder containing this README. See the [minimal setup and matched comparison](addendum/README.md) for the four-row CSV, expected answers and a guide to the tables.
