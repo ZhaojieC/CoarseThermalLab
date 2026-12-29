@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,top=21mm,bottom=19mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,newtxmath,booktabs,graphicx,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{153755}
+\definecolor{sea}{HTML}{06637B}
+\definecolor{rust}{HTML}{A53D16}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}\textbf{CoarseThermalLab}\quad OpenMM practical}
+\fancyhead[R]{\small FIXED CONFIGURATIONS}\fancyfoot[C]{\thepage}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\newcommand{\topic}[1]{\par{\large\bfseries\color{sea}#1\par}}
+\newcommand{\titleline}[1]{{\LARGE\bfseries\color{navy}#1\par}}
+\newcommand{\force}{\mathrm{kJ\,mol^{-1}\,nm^{-1}}}
+\begin{document}
+\titleline{Can three springs agree and still be wrong?}
+\textbf{Predict first.} At a fixed extension, three models predict the pull of a spring. If every model acquires the same stiffness error, will their spread warn you? Write your answer before running \texttt{python lesson.py}.
+
+\topic{1 \quad Choose the sign before calculating}
+The left particle sits at zero and the right particle at $r>0$ on the $x$ axis. The extension is $d=r-0.20$ in nm. Energy is in kJ/mol and stiffness $k$ in $\mathrm{kJ\,mol^{-1}\,nm^{-2}}$. The true stiffness is 100.
+\[
+ U=\tfrac12 kd^2,\qquad F_{\rm right}=-\frac{\partial U}{\partial r}=-kd,
+ \qquad F_{\rm left}=+kd .
+\]
+A stretched spring pulls the right particle left. At $r=0.30$ nm, the true force on it is $-10\,\force$. Three candidate stiffnesses 100, 100 and 130 give $-10,-10,-13$. Their mean is $-11$. Their deviations from that mean are $1,1,-2$, so their population spread is $\sqrt{(1+1+4)/3}=\sqrt{2}$.
+
+\topic{2 \quad Give every model the same extra stiffness}
+At a fixed separation, adding $B$ to every stiffness shifts every force by $-Bd$. The mean shifts by exactly the same amount. The differences from the mean stay unchanged.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+At 0.30 nm & Stiffnesses & Mean force & Spread & Absolute error of mean\\\midrule
+Exact & 100, 100, 100 & $-10$ & 0 & 0\\
+One shifted & 100, 100, 130 & $-11$ & 1.414 & 1\\
+One plus common & 130, 130, 160 & $-14$ & 1.414 & 4\\
+Common only & 130, 130, 130 & $-13$ & 0 & 3\\\bottomrule
+\end{tabular*}
+\end{center}
+\includegraphics[width=\linewidth]{results/forces.png}
+
+{\small\textbf{Figure 1.} OpenMM evaluated 13 fixed separations per case. Lines join values. All vertical axes use $\force$. In a, the dashed and solid curves coincide. In b, their errors differ. In c, a single reference force fixes the harmonic error but misses a shared change of shape. The dot marks the calibration point.}
+
+\textbf{\color{rust}Try it.} Change $B$ from 30 to $-15$ in \texttt{lesson.ipynb}. At 0.30 nm, predict the new mean and spread for the one-plus-common case. Turn the page to check.
+\newpage
+\titleline{What can one measurement fix?}
+\textbf{Answer.} At $B=-15$, the forces are $-8.5,-8.5,-11.5$. Their mean is $-9.5$, their spread is still $\sqrt{2}$ and their mean misses the true value by only 0.5. A common shift can either increase or decrease the error.
+
+\topic{3 \quad Calibrate at a stretched position}
+Suppose an independent force probe supplies $F_a=-10$ at $r_a=0.30$ nm. Here the reading comes from the exact law. If the only unknown is a stiffness error at known rest length, the excess stiffness and the corrected prediction are
+\[
+ \Delta k=\frac{F_a-\bar F(r_a)}{r_a-0.20},\qquad
+ F_{\rm corrected}(r)=\bar F(r)+\Delta k\,d .
+\]
+For three stiffnesses of 130 the correction is 30. At rest every harmonic spring gives zero force, so a probe there cannot identify stiffness. With noise, a small extension amplifies errors in the inferred stiffness.
+
+\topic{4 \quad Challenge the assumption}
+Give all three stiffness-130 models an additional energy
+\[
+ U_{\rm extra}=\frac{C}{4}(d^2-d_a^2)^2,\qquad
+ F_{\rm extra}=-C d(d^2-d_a^2),
+ \qquad d_a=0.10\ {\rm nm},
+\]
+with $C=1000\,\mathrm{kJ\,mol^{-1}\,nm^{-4}}$. Both added energy and force vanish at the probe. At $r=0.40$ nm the extra force is $-1000(0.20)(0.04-0.01)=-6$. The corrected mean is now $-26$ instead of $-20$. A second measurement here would expose the failure. Two measurements still cannot recover an arbitrary curve.
+
+\topic{5 \quad A different problem at another temperature}
+\textbf{Analytic extension, separate from OpenMM.} Suppose an unobserved coordinate has accessible width proportional to $\exp(\lambda d^2)$ and costs extra energy $RT_0\lambda d^2$. At the reference temperature $T_0$ the width cancels that Boltzmann penalty. Integrating out this coordinate gives the effective energy at fixed separation, up to a constant,
+\[
+ W_T(d)=\tfrac12 k d^2+R(T_0-T)\lambda d^2.
+\]
+Even the entire effective force curve at $T_0$ would miss the hidden term. With $RT_0=2.5$ kJ/mol, $\lambda=4\,\mathrm{nm^{-2}}$ and $T=1.5T_0$, the effective stiffness falls from 100 to 90. At 0.30 nm the effective right force becomes $-9$. This one-dimensional argument omits a radial volume factor. A force at a single separation does not determine a normalized distribution.
+
+\topic{How to verify the calculation}
+Run \texttt{python checks.py}. Each candidate occupies a separate OpenMM force group. The program reads one group at a time, tests action and reaction and differentiates its energies independently. No trajectory is integrated. Spread describes these three analytic candidates. It provides no calibrated coverage probability or validation of a trained model.
+
+{\small\color{navy}For the executable exercise, see \texttt{lesson.ipynb}. Sources and links are in \texttt{README.md}.}
+\end{document}

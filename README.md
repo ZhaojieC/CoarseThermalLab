@@ -18,6 +18,20 @@ The first command writes `comparison.csv` in your working directory. The second 
 
 This four-level example uses exact population moments and known energy bounds. It extends the moment exercise in `classroom.py`. The independent [demo folder](demo/) was added after the baseline and matched-analysis snapshot `3af5a81`. It runs without fitting a model or regenerating the chain results.
 
+## Can three springs agree and still be wrong?
+
+Try the [OpenMM static force tutorial](tutorials/openmm/README.md) or start with its [two-page lesson](tutorials/openmm/LESSON.pdf). It extends the examples available in revision f7ea593. From the repository root, use a separate activated Python 3.12 environment for this exercise.
+
+~~~sh
+cd tutorials/openmm
+python -m pip install --only-binary=:all: -r requirements.txt
+python lesson.py
+python lesson.py --bias -15 --output softer
+python checks.py --notebook
+~~~
+
+At 0.30 nm a shared stiffness shift changes the mean force error from 1 to 4 kJ/mol/nm while the spread stays at 1.414 kJ/mol/nm. Each candidate is evaluated at fixed coordinates. No trajectory is integrated or model trained. The notebook check runs locally. Return to the repository root and your original environment for the other exercises.
+
 ## Quick paths
 
 Run all commands from the repository root, the folder containing this README. See the [minimal setup and matched comparison](addendum/README.md) for the four-row CSV, expected answers and a guide to the tables.
